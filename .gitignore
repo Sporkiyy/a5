@@ -481,3 +481,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Angular build cache (project at repo root)
+/.angular/cache

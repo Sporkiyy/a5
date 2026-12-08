@@ -1,0 +1,32 @@
+<a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
+
+<header class="masthead">
+  <div class="bar">
+    <a class="brand" routerLink="/">
+      Unit Converter
+    </a>
+
+    <nav>
+      <ul class="nav">
+        <li>
+          <a routerLink="/measure" routerLinkActive="is-active">Measure</a>
+        </li>
+        <li>
+          <a routerLink="/currency" routerLinkActive="is-active">Currency</a>
+        </li>
+        <li>
+          <a routerLink="/logbook" routerLinkActive="is-active">
+            Logbook
+            @if (logCount() > 0) {
+              <span class="badge">
+                {{ logCount() }}
+              </span>
+            }
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <span class="masthead__cut">✂</span>
+</header>

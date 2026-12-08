@@ -1,0 +1,96 @@
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Live exchange rates</p>
+    <h1><span class="hl">Currency</span></h1>
+    <p class="lede">
+      Today’s rates for 160+ currencies. Convert an amount, or scan the rate board to see what one unit
+      of your money buys.
+    </p>
+  </header>
+
+  @let snap = rates.snapshot();
+
+  @if (!snap && rates.status() !== 'error') {
+    <p class="status">
+      <span class="status__spinner"></span>
+      Fetching today’s rates…
+    </p>
+  }
+  @if (rates.status() === 'error') {
+    <div class="status status--error">
+      <p>
+        {{ rates.error() }}
+        @if (snap) {
+          Showing the rates saved on {{ snap.updatedAt | date: 'MMM d' }} instead.
+        }
+      </p>
+      <button type="button" class="btn btn--plain" (click)="retry()">Try again</button>
+    </div>
+  }
+
+  @if (snap) {
+    <div class="split">
+      <app-converter-card
+        heading="Money"
+        category="Currency"
+        [units]="currencies()"
+        [convert]="convertFn()"
+        [note]="note()"
+        [digits]="2"
+        [amount]="amount()"
+        (amountChange)="setAmount($event)"
+        [from]="from()"
+        (fromChange)="setFrom($event)"
+        [to]="to()"
+        (toChange)="setTo($event)"
+      />
+
+      <aside class="board panel">
+        <h2 class="board__title">
+          Rate board: <span class="board__base">1 {{ from() }}</span> buys…
+        </h2>
+
+        <label class="field-label" for="board-filter">Find a currency</label>
+        <input
+          id="board-filter"
+          class="input board__search"
+          type="search"
+          placeholder="Try “yen”, “peso” or “GBP”"
+          autocomplete="off"
+          [(ngModel)]="query"
+        />
+        <p class="board__count">
+          {{ filteredBoard().length }} of {{ boardSize() }} currencies
+        </p>
+
+        <ul class="board__list">
+          @for (row of filteredBoard(); track row.code) {
+            <li>
+              <button
+                type="button"
+                class="board__row"
+                [class.is-selected]="row.code === to()"
+                (click)="setTo(row.code)"
+              >
+                <span class="board__code">{{ row.code }}</span>
+                <span class="board__name">{{ row.name }}</span>
+                <span class="board__rate">{{ row.rate }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="board__empty">No currency matches “{{ query() }}”.</li>
+          }
+        </ul>
+      </aside>
+    </div>
+
+    <p class="meta">
+      Rates last updated {{ snap.updatedAt | date: 'EEE, MMM d, h:mm a' }} · next update
+      {{ snap.nextUpdateAt | date: 'EEE, MMM d, h:mm a' }} · via
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">
+        ExchangeRate-API
+      </a>
+    </p>
+  }
+
+</div>

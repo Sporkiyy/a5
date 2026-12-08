@@ -1,0 +1,79 @@
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Physical units</p>
+    <h1><span class="hl">Measure</span></h1>
+    <p class="lede">
+      Pick what you’re measuring and type a number. The answer updates as you type, and you can log
+      the ones worth remembering.
+    </p>
+  </header>
+
+  <fieldset class="kinds">
+    <legend class="eyebrow">What are you measuring?</legend>
+    <div class="kinds__list">
+      @for (c of categories; track c.id) {
+        <label class="kind" [style.--chip-color]="'var(--kind-' + c.id + ')'">
+          <input
+            type="radio"
+            name="measure-kind"
+            class="visually-hidden"
+            [value]="c.id"
+            [checked]="c.id === category().id"
+            (change)="selectCategory(c.id)"
+          />
+          <span class="kind__tag">{{ c.tag }}</span>
+          {{ c.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <div class="split">
+    <app-converter-card
+      [heading]="category().label"
+      [category]="category().label"
+      [units]="category().units"
+      [convert]="convertFn()"
+      [note]="note()"
+      [warning]="warning()"
+      [amount]="amount()"
+      (amountChange)="setAmount($event)"
+      [from]="pair().from"
+      (fromChange)="setFrom($event)"
+      [to]="pair().to"
+      (toChange)="setTo($event)"
+    />
+
+    <aside class="also panel">
+      <h2 class="also__title">
+        @if (equivalents().length) {
+          <span class="also__amount">{{ amountText() }} {{ fromUnit()?.symbol }}</span> is also…
+        } @else {
+          Every {{ category().label.toLowerCase() }} unit at once
+        }
+      </h2>
+
+      @if (equivalents().length) {
+        <p class="also__hint">Tap a row to make it your “To” unit.</p>
+        <ul class="also__list">
+          @for (row of equivalents(); track row.unit.id) {
+            <li>
+              <button
+                type="button"
+                class="also__row"
+                [class.is-selected]="row.unit.id === pair().to"
+                (click)="setTo(row.unit.id)"
+              >
+                <span class="also__val">{{ row.text }} {{ row.unit.symbol }}</span>
+                <span class="also__name">{{ row.unit.label }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="also__hint">Type an amount and this list fills in with every unit.</p>
+      }
+    </aside>
+  </div>
+
+</div>

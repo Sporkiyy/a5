@@ -1,0 +1,22 @@
+<article class="ticket" [attr.data-kind]="kind()">
+  <div class="stub">
+    <span class="stamp">{{ entry().category }}</span>
+    <time class="stub__time" [attr.datetime]="entry().createdAt | date: 'yyyy-MM-ddTHH:mm'">
+      {{ entry().createdAt | date: 'MMM d' }}<br />{{ entry().createdAt | date: 'h:mm a' }}
+    </time>
+  </div>
+
+  <div class="body">
+    <p class="from">
+      <span class="num">{{ fromText() }}</span> <span class="unit">{{ entry().fromSymbol }}</span>
+    </p>
+    <p class="to">
+      <span class="eq">=</span> <span class="num">{{ toText() }}</span>
+      <span class="unit">{{ entry().toSymbol }}</span>
+    </p>
+  </div>
+
+  @if (removable()) {
+    <button type="button" class="remove" (click)="remove.emit()">✕</button>
+  }
+</article>

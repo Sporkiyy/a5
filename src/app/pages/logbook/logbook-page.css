@@ -1,0 +1,138 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--paper-light);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--tape);
+}
+
+.chip:has(input:checked) {
+  color: var(--tape);
+  background: var(--ink);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.chip__count {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--ink);
+  background: var(--tape);
+  border-radius: 999px;
+}
+
+.chip:has(input:checked) .chip__count {
+  background: var(--paper-light);
+}
+
+.toolbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.sort .select {
+  min-width: 11rem;
+  font-size: 0.95rem;
+}
+
+.count {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--paper-light);
+  background: var(--ink);
+  border-radius: var(--radius);
+}
+
+.undo .btn {
+  box-shadow: none;
+}
+
+.empty {
+  max-width: 36rem;
+  padding: 1.5rem;
+}
+
+.empty__title {
+  margin-bottom: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+@media (max-width: 560px) {
+  .toolbar__right {
+    width: 100%;
+  }
+
+  .sort {
+    flex: 1;
+  }
+
+  .sort .select {
+    min-width: 0;
+  }
+}

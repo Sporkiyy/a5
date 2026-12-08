@@ -1,0 +1,89 @@
+<section class="card panel">
+  <h2 class="card__title panel-title">{{ heading() }}</h2>
+
+  <div class="row">
+    <label class="field-label" [for]="uid + '-amount'">From</label>
+    <div class="row__fields">
+      <input
+        class="input amount"
+        type="number"
+        step="any"
+        inputmode="decimal"
+        autocomplete="off"
+        placeholder="Type a number"
+        [id]="uid + '-amount'"
+        [(ngModel)]="amount"
+        (keydown.enter)="log()"
+      />
+      <select class="select" [(ngModel)]="from">
+        @for (group of groups(); track group.name) {
+          @if (group.name) {
+            <optgroup [label]="group.name">
+              @for (u of group.units; track u.id) {
+                <option [ngValue]="u.id">{{ u.label }} ({{ u.symbol }})</option>
+              }
+            </optgroup>
+          } @else {
+            @for (u of group.units; track u.id) {
+              <option [ngValue]="u.id">{{ u.label }} ({{ u.symbol }})</option>
+            }
+          }
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="swap-line">
+    <button type="button" class="swap" (click)="swap()">
+      <span class="swap__icon">⇅</span>
+      Swap units
+    </button>
+  </div>
+
+  <div class="row">
+    <span class="field-label">To</span>
+    <div class="row__fields">
+      <output class="readout" [class.readout--empty]="result() === null">
+        {{ resultText() }}<span class="readout__unit">{{ toUnit()?.symbol }}</span>
+      </output>
+      <select class="select" [(ngModel)]="to">
+        @for (group of groups(); track group.name) {
+          @if (group.name) {
+            <optgroup [label]="group.name">
+              @for (u of group.units; track u.id) {
+                <option [ngValue]="u.id">{{ u.label }} ({{ u.symbol }})</option>
+              }
+            </optgroup>
+          } @else {
+            @for (u of group.units; track u.id) {
+              <option [ngValue]="u.id">{{ u.label }} ({{ u.symbol }})</option>
+            }
+          }
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (warning()) {
+    <p class="warning">{{ warning() }}</p>
+  }
+
+  <div class="card__foot">
+    <p class="note">
+      @if (hasAmount()) {
+        {{ note() }}
+      } @else {
+        Type an amount to convert.
+      }
+      <span class="note__tip">Press Enter to log it.</span>
+    </p>
+    <button type="button" class="btn" [class.btn--done]="justLogged()" [disabled]="result() === null" (click)="log()">
+      @if (justLogged()) {
+        Logged ✓
+      } @else {
+        Log it
+      }
+    </button>
+  </div>
+
+</section>

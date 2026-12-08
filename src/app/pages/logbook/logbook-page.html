@@ -1,0 +1,70 @@
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Saved conversions</p>
+    <h1><span class="hl">Logbook</span></h1>
+    <p class="lede">Every conversion you’ve logged, newest first. It’s saved in the browser.</p>
+  </header>
+
+  @if (lastDeleted(); as deleted) {
+    <div class="undo">
+      <p>
+        Deleted {{ deleted.category.toLowerCase() }} ticket ({{ deleted.fromSymbol }} → {{ deleted.toSymbol }}).
+      </p>
+      <button #undoButton type="button" class="btn btn--plain" (click)="undo()">Undo</button>
+    </div>
+  }
+
+  @if (total() === 0) {
+    <div class="empty panel">
+      <p class="empty__title">The logbook is empty.</p>
+      <p>
+        Convert something on <a routerLink="/measure">Measure</a> or <a routerLink="/currency">Currency</a>
+        and press <strong>Log it</strong>. It’ll show up here as a ticket.
+      </p>
+    </div>
+  } @else {
+    <div class="toolbar">
+      <fieldset class="chips">
+        <legend class="field-label">Show</legend>
+        <div class="chips__list">
+          @for (chip of chips(); track chip.name) {
+            <label class="chip">
+              <input
+                type="radio"
+                name="log-filter"
+                class="visually-hidden"
+                [value]="chip.name"
+                [checked]="chip.name === activeFilter()"
+                (change)="filter.set(chip.name)"
+              />
+              {{ chip.name }} <span class="chip__count">{{ chip.count }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="toolbar__right">
+        <div class="sort">
+          <label class="field-label" for="log-sort">Order</label>
+          <select id="log-sort" class="select" [(ngModel)]="sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn--danger" (click)="clearAll()">Clear all</button>
+      </div>
+    </div>
+
+    <p class="count">
+      Showing {{ visible().length }} of {{ total() }} ticket{{ total() === 1 ? '' : 's' }}
+    </p>
+
+    <ul class="tickets">
+      @for (entry of visible(); track entry.id) {
+        <li>
+          <app-ticket [entry]="entry" [removable]="true" (remove)="remove(entry)" />
+        </li>
+      }
+    </ul>
+  }
+</div>
